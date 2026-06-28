@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Портал «Банкетам.Нет»</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --gold: #DAA520;
+            --rose-gold: #FFDAB9;
+            --cream: #FFFDD0;
+            --red: #DC143C;
+            --dark-green: #006400;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--black);
+            font-size: 16px;
+        }
+
+        header {
+            background: var(--red);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-size: 16px;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+            width: 100%;
+        }
+
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .page-header {
+            text-align: left;
+            padding: 1rem 0 2rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            color: var(--red);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .page-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--black);
+            max-width: 800px;
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .page-header h3 {
+            font-size: 18px;
+            color: var(--gold);
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--gold);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(218, 165, 32, 0.1);
+        }
+
+        .card-header {
+            border-bottom: 2px solid var(--cream);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h2 {
+            color: var(--red);
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .card-header p {
+            color: var(--dark-green);
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-green);
+            font-size: 16px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--white);
+            font-family: 'Oswald', sans-serif;
+            color: var(--black);
+        }
+
+        .form-group input:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.15);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #c4941a;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .link-green {
+            color: var(--dark-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .link-green:hover {
+            color: #008000;
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 16px;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-left: 4px solid var(--red);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .page-content.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">На сайт</a>
+                <a href="login.html" class="active">Вход</a>
+                <a href="register.html">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content" style="max-width: 400px; margin: 0 auto; padding-top: 2rem;">
+            <div class="card animate" style="margin-top: 0;">
+                <div class="card-header">
+                    <h2>Вход в систему</h2>
+                    <p style="color: var(--dark-green); font-size: 12px;">Введите свои данные для входа</p>
+                </div>
+                
+                <div class="alert alert-danger" style="display: none;">Неверный логин или пароль</div>
+                
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="login">Логин</label>
+                        <input type="text" id="login" name="login" required placeholder="Введите логин">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password" required placeholder="Введите пароль">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Войти</button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 16px;">
+                    Еще не зарегистрированы? <a href="register.html" class="link-green">Зарегистрироваться</a>
+                </p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

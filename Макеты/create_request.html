@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая заявка - Портал «Банкетам.Нет»</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --gold: #DAA520;
+            --rose-gold: #FFDAB9;
+            --cream: #FFFDD0;
+            --red: #DC143C;
+            --dark-green: #006400;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--black);
+            font-size: 16px;
+        }
+
+        header {
+            background: var(--red);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-size: 16px;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--white);
+            font-size: 16px;
+        }
+
+        .user-info span {
+            color: var(--gold);
+        }
+
+        .btn-logout {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .btn-logout:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+            width: 100%;
+        }
+
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--gold);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(218, 165, 32, 0.1);
+        }
+
+        .card-header {
+            border-bottom: 2px solid var(--cream);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h2 {
+            color: var(--red);
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .card-header p {
+            color: var(--dark-green);
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-green);
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--white);
+            font-family: 'Oswald', sans-serif;
+            color: var(--black);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.15);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 0.25rem;
+            color: var(--dark-green);
+            font-size: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #c4941a;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 16px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-left: 4px solid var(--dark-green);
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-left: 4px solid var(--red);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .page-content.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="dashboard.html">Мои заявки</a>
+                <a href="create_request.html" class="active">Новая заявка</a>
+                <div class="user-info">
+                    <span>Иван Петров</span>
+                    <a href="login.html" class="btn-logout">Выйти</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content" style="max-width: 600px; margin: 0 auto; padding-top: 2rem;">
+            <div class="card animate" style="margin-top: 0;">
+                <div class="card-header">
+                    <h2>Новая заявка на бронирование</h2>
+                    <p style="color: var(--dark-green); font-size: 12px;">Заполните форму для бронирования банкетного зала</p>
+                </div>
+                
+                <div class="alert alert-success" style="display: none;">Заявка успешно создана</div>
+                <div class="alert alert-danger" style="display: none;">Ошибка при создании заявки</div>
+                
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="room_id">Выберите помещение *</label>
+                        <select id="room_id" name="room_id" required>
+                            <option value="">Выберите помещение</option>
+                            <option value="1" title="Просторный банкетный зал на 100 человек">Банкетный зал</option>
+                            <option value="2" title="Уютный ресторан с живой музыкой">Ресторан</option>
+                            <option value="3" title="Летняя веранда с видом на сад">Летняя веранда</option>
+                            <option value="4" title="Закрытая веранда с панорамными окнами">Закрытая веранда</option>
+                        </select>
+                        <small>Наведите курсор на вариант, чтобы увидеть описание помещения</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="start_date">Желаемая дата начала *</label>
+                        <input type="text" id="start_date" name="start_date" placeholder="ДД.ММ.ГГГГ" required pattern="\d{2}\.\d{2}\.\d{4}">
+                        <small>Формат: ДД.ММ.ГГГГ</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="start_time">Желаемое время начала *</label>
+                        <input type="time" id="start_time" name="start_time" required>
+                        <small>Выберите удобное время начала банкета</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment_method">Способ оплаты *</label>
+                        <select id="payment_method" name="payment_method" required>
+                            <option value="">Выберите способ оплаты</option>
+                            <option value="предоплата_QR">Предоплата по QR-коду</option>
+                            <option value="карта_МИР">Оплата картой МИР</option>
+                            <option value="постоплата_офис">Постоплата в офисе организации</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

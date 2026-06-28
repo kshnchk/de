@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заявки - Портал «Банкетам.Нет»</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --gold: #DAA520;
+            --rose-gold: #FFDAB9;
+            --cream: #FFFDD0;
+            --red: #DC143C;
+            --dark-green: #006400;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--black);
+            font-size: 16px;
+        }
+
+        header {
+            background: var(--red);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-size: 16px;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--white);
+            font-size: 16px;
+        }
+
+        .user-info span {
+            color: var(--gold);
+        }
+
+        .btn-logout {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .btn-logout:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+            width: 100%;
+        }
+
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--gold);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(218, 165, 32, 0.1);
+        }
+
+        .card-header {
+            border-bottom: 2px solid var(--cream);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h2 {
+            color: var(--red);
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .card-header p {
+            color: var(--dark-green);
+            font-size: 12px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+
+        table th {
+            background: var(--red);
+            color: var(--white);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 16px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 16px;
+            color: var(--black);
+        }
+
+        table tr:hover {
+            background: var(--cream);
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background: #e8f5e9;
+            color: var(--dark-green);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #c4941a;
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 12px;
+        }
+
+        .btn-success {
+            background: var(--dark-green);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #008000;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background: #b01030;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 16px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-left: 4px solid var(--dark-green);
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-left: 4px solid var(--red);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .page-content.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="active">Мои заявки</a>
+                <a href="create_request.html">Новая заявка</a>
+                <div class="user-info">
+                    <span>Иван Петров</span>
+                    <a href="login.html" class="btn-logout">Выйти</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content animate">
+            <div class="card animate" style="margin-top: 0;">
+                <div class="card-header">
+                    <h2>Мои заявки</h2>
+                    <p style="color: var(--dark-green); font-size: 12px;">Здесь вы можете просмотреть все свои заявки на бронирование банкетных залов</p>
+                </div>
+                
+                <div class="alert alert-success" style="display: none;">Отзыв успешно сохранен</div>
+                <div class="alert alert-danger" style="display: none;">Ошибка</div>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Помещение</th>
+                                <th>Дата</th>
+                                <th>Время</th>
+                                <th>Способ оплаты</th>
+                                <th>Статус</th>
+                                <th>Отзыв</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Банкетный зал</strong></td>
+                                <td>15.05.2026</td>
+                                <td>18:00</td>
+                                <td>Предоплата QR</td>
+                                <td>
+                                    <span class="status-badge status-completed">Банкет завершен</span>
+                                </td>
+                                <td>
+                                    <span style="color:#999;">Не оставлен</span>
+                                </td>
+                                <td>
+                                    <button id="reviewBtn_1" class="btn btn-sm btn-success" onclick="showReviewForm(1)">Оставить отзыв</button>
+                                    <div id="reviewForm_1" style="display: none; margin-top: 0.5rem;">
+                                        <form method="POST" action="">
+                                            <input type="hidden" name="request_id" value="1">
+                                            <textarea name="review" rows="3" placeholder="Введите ваш отзыв о проведенном банкете..." style="width:100%; padding:0.5rem; border:2px solid #e0e0e0; border-radius:4px; font-family:'Oswald',sans-serif; font-size:16px;"></textarea>
+                                            <div style="margin-top: 0.3rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                                <button type="submit" name="save_review" class="btn btn-sm btn-success">Отправить отзыв</button>
+                                                <button type="button" class="btn btn-sm btn-danger" onclick="hideReviewForm(1)">Отмена</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ресторан</strong></td>
+                                <td>10.05.2026</td>
+                                <td>19:30</td>
+                                <td>Карта МИР</td>
+                                <td>
+                                    <span class="status-badge status-completed">Банкет назначен</span>
+                                </td>
+                                <td>
+                                    <span style="color:#999;">Не оставлен</span>
+                                </td>
+                                <td>
+                                    <span style="color: #999; font-size: 12px;">Отзыв доступен после завершения банкета</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Летняя веранда</strong></td>
+                                <td>05.05.2026</td>
+                                <td>17:00</td>
+                                <td>Постоплата</td>
+                                <td>
+                                    <span class="status-badge status-completed">Новая</span>
+                                </td>
+                                <td>
+                                    <span style="color:#999;">Не оставлен</span>
+                                </td>
+                                <td>
+                                    <span style="color: #999; font-size: 12px;">Отзыв доступен после завершения банкета</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showReviewForm(id) {
+            document.getElementById('reviewForm_' + id).style.display = 'block';
+            document.querySelector('#reviewForm_' + id + ' textarea').focus();
+        }
+
+        function hideReviewForm(id) {
+            document.getElementById('reviewForm_' + id).style.display = 'none';
+            document.querySelector('#reviewForm_' + id + ' textarea').value = '';
+        }
+    </script>
+</body>
+</html>

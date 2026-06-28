@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портал «Банкетам.Нет»</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --gold: #DAA520;
+            --rose-gold: #FFDAB9;
+            --cream: #FFFDD0;
+            --red: #DC143C;
+            --dark-green: #006400;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--black);
+            font-size: 16px;
+        }
+
+        header {
+            background: var(--red);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-size: 16px;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+            width: 100%;
+        }
+
+        .home-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .home-header {
+            text-align: center;
+            padding: 3rem 0 2rem 0;
+        }
+
+        .home-header h1 {
+            font-size: 36px;
+            color: var(--red);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .home-description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--black);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .home-actions {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 1rem;
+        }
+
+        .home-actions-text {
+            font-size: 16px;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+        }
+
+        .home-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .home-buttons .btn {
+            min-width: 200px;
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 3px solid var(--gold);
+            border-bottom: none;
+            aspect-ratio: 4 / 3;
+            background: var(--cream);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: bottom center;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            z-index: 10;
+            opacity: 0.9;
+        }
+
+        .slider-btn:hover {
+            background: #c4941a;
+            transform: translateY(-50%) scale(1.05);
+            opacity: 1;
+        }
+
+        .slider-btn.prev {
+            left: 0.5rem;
+        }
+
+        .slider-btn.next {
+            right: 0.5rem;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 0.8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #c4941a;
+        }
+
+        footer {
+            background: var(--red);
+            color: var(--white);
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 4px solid var(--gold);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .footer-section .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .footer-section .social-links a {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: none;
+        }
+
+        .footer-section .social-links img {
+            width: 48px;
+            height: 48px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-section .social-links a:hover img {
+            transform: translateY(-5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .home-content.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="login.html">Вход</a>
+                <a href="register.html">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="home-content animate">
+            <div class="home-header">
+                <h1>Банкетам.Нет</h1>
+                <p class="home-description">
+                    Информационная система для бронирования помещений для проведения банкетов.
+                    Выберите идеальное место для вашего праздника!
+                </p>
+            </div>
+            
+            <div class="slider-container">
+                <div class="slider" id="mainSlider">
+                    <img src="../assets/images/slide1.jpeg" alt="Банкетный зал" class="slide">
+                    <img src="../assets/images/slide2.jpeg" alt="Ресторан" class="slide">
+                    <img src="../assets/images/slide3.jpeg" alt="Летняя веранда" class="slide">
+                    <img src="../assets/images/slide4.jpeg" alt="Закрытая веранда" class="slide">
+                </div>
+                <button class="slider-btn prev" onclick="changeSlide(-1)">‹</button>
+                <button class="slider-btn next" onclick="changeSlide(1)">›</button>
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+            
+            <div class="home-actions">
+                <p class="home-actions-text">Для начала работы необходимо авторизоваться</p>
+                <div class="home-buttons">
+                    <a href="register.html" class="btn">Зарегистрироваться</a>
+                    <a href="login.html" class="btn">Войти</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О нас</h3>
+                <p>Портал «Банкетам.Нет» — ваш надежный помощник в организации банкетов и торжеств.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Наше местонахождение</h3>
+                <p>г. Москва, ул. Большая Ордынка, д. 15</p>
+                <p>Телефон: +7 (495) 123-45-67</p>
+                <p style="margin-top:0.5rem; font-size:12px; color: var(--white);">Если возникли вопросы или пожелания, позвоните нам. Ответим оперативно и подробно.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Мы в соцсетях</h3>
+                <div class="social-links">
+                    <a href="#" title="Социальная сеть 1">
+                        <img src="../assets/images/soc1.png" alt="Соцсеть 1">
+                    </a>
+                    <a href="#" title="Социальная сеть 2">
+                        <img src="../assets/images/soc2.png" alt="Соцсеть 2">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function initSlider() {
+            if (slides.length === 0) return;
+            
+            const dotsContainer = document.getElementById('sliderDots');
+            if (dotsContainer) {
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'dot' + (i === 0 ? ' active' : '');
+                    dot.addEventListener('click', function() {
+                        goToSlide(i);
+                    });
+                    dotsContainer.appendChild(dot);
+                }
+            }
+            
+            setInterval(function() {
+                changeSlide(1);
+            }, 3000);
+        }
+
+        function changeSlide(direction) {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            if (slides.length === 0) return;
+            currentSlide = index;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            if (slides.length === 0) return;
+            
+            const slider = document.querySelector('.slider');
+            if (slider) {
+                slider.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+            }
+            
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach(function(dot, index) {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initSlider);
+    </script>
+</body>
+</html>

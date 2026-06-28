@@ -1,0 +1,2701 @@
+BANKETAMNET
+
+SQL
+
+
+ASSETS
+assets/css/style.css
+/* Файл: assets/css/style.css */
+/* ============================================
+   РУКОВОДСТВО ПО СТИЛЮ (строгое соблюдение)
+   
+   ЦВЕТА (ТОЛЬКО эти цвета разрешены):
+   Золотой: #DAA520
+   Розово-золотистый: #FFDAB9
+   Кремовый: #FFFDD0
+   Насыщенно-красный: #DC143C
+   Темно-зеленый: #006400
+   Белый: #FFFFFF (исключение)
+   
+   ШРИФТЫ:
+   Oswald (единственный шрифт)
+   
+   РАЗМЕРЫ ШРИФТОВ:
+   H1: 36px, цвет: #DC143C
+   H2-H3: 24px / 18px, цвет: #DAA520
+   Основной текст: 16px, цвет: #000000
+   Вспомогательный текст: 12px, цвет: #006400
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold: #DAA520;
+    --rose-gold: #FFDAB9;
+    --cream: #FFFDD0;
+    --red: #DC143C;
+    --dark-green: #006400;
+    --white: #FFFFFF;
+    --black: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Oswald', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--black);
+    font-size: 16px;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+header {
+    background: var(--red);
+    color: var(--white);
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    border-bottom: 4px solid var(--gold);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-weight: 400;
+    letter-spacing: 1px;
+    font-size: 16px;
+    border: none;
+    background: transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--gold);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.nav-links .btn-logout {
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.nav-links .btn-logout:hover {
+    background: var(--gold);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--white);
+    font-size: 16px;
+}
+
+.user-info span {
+    color: var(--gold);
+}
+
+/* ============================================
+   MAIN
+   ============================================ */
+main {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+}
+
+/* ============================================
+   ГЛАВНАЯ СТРАНИЦА
+   ============================================ */
+.home-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.home-header {
+    text-align: center;
+    padding: 3rem 0 2rem 0;
+}
+
+.home-header h1 {
+    font-size: 36px;
+    color: var(--red);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.home-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--black);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.home-actions {
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 1rem;
+}
+
+.home-actions-text {
+    font-size: 16px;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+}
+
+.home-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.home-buttons .btn {
+    min-width: 200px;
+}
+
+/* ============================================
+   СТРАНИЦЫ
+   ============================================ */
+.page-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.page-header {
+    text-align: left;
+    padding: 1rem 0 2rem 0;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.page-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--black);
+    max-width: 800px;
+}
+
+.page-header h2 {
+    font-size: 24px;
+    color: var(--gold);
+}
+
+.page-header h3 {
+    font-size: 18px;
+    color: var(--gold);
+}
+
+/* ============================================
+   КАРТОЧКИ (ОКНА)
+   ============================================ */
+.card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+    transition: all 0.3s ease;
+    border-top: 4px solid var(--gold);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(218, 165, 32, 0.1);
+}
+
+.card-header {
+    border-bottom: 2px solid var(--cream);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-header h2 {
+    color: var(--red);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.card-header p {
+    color: var(--dark-green);
+    font-size: 12px;
+}
+
+/* ============================================
+   СЛАЙДЕР С ИНФОРМАЦИЕЙ
+   ============================================ */
+.slider-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slider-container {
+    position: relative;
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    border: 3px solid var(--gold);
+    border-bottom: none;
+    aspect-ratio: 4 / 3;
+    background: var(--cream);
+}
+
+.slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom center;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    font-size: 1.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    z-index: 10;
+    opacity: 0.9;
+}
+
+.slider-btn:hover {
+    background: #c4941a;
+    transform: translateY(-50%) scale(1.05);
+    opacity: 1;
+}
+
+.slider-btn.prev {
+    left: 0.5rem;
+}
+
+.slider-btn.next {
+    right: 0.5rem;
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 0.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: var(--gold);
+    transform: scale(1.3);
+}
+
+/* ============================================
+   КНОПКИ
+   ============================================ */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: #c4941a;
+}
+
+.btn-success {
+    background: var(--dark-green);
+    color: var(--white);
+}
+
+.btn-success:hover {
+    background: #008000;
+}
+
+.btn-danger {
+    background: var(--red);
+    color: var(--white);
+}
+
+.btn-danger:hover {
+    background: #b01030;
+}
+
+.btn-warning {
+    background: var(--gold);
+    color: var(--white);
+}
+
+.btn-warning:hover {
+    background: #c4941a;
+}
+
+.btn-secondary {
+    background: var(--gold);
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background: #c4941a;
+}
+
+.btn-sm {
+    padding: 0.3rem 0.8rem;
+    font-size: 12px;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+/* ============================================
+   ССЫЛКИ ЗЕЛЕНОГО ЦВЕТА
+   ============================================ */
+.link-green {
+    color: var(--dark-green);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.link-green:hover {
+    color: #008000;
+    text-decoration: underline;
+}
+
+/* ============================================
+   ФОРМЫ
+   ============================================ */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--dark-green);
+    font-size: 16px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: var(--white);
+    font-family: 'Oswald', sans-serif;
+    color: var(--black);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--dark-green);
+    font-size: 12px;
+}
+
+/* ============================================
+   ТАБЛИЦЫ
+   ============================================ */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+}
+
+table th {
+    background: var(--red);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 16px;
+    border-bottom: 2px solid var(--gold);
+}
+
+table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 16px;
+    color: var(--black);
+}
+
+table tr:hover {
+    background: var(--cream);
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================
+   СТАТУСЫ (только зеленый цвет из ТЗ)
+   ============================================ */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.status-new {
+    background: #e8f5e9;
+    color: var(--dark-green);
+}
+
+.status-assigned {
+    background: #e8f5e9;
+    color: var(--dark-green);
+}
+
+.status-completed {
+    background: #e8f5e9;
+    color: var(--dark-green);
+}
+
+/* ============================================
+   ФИЛЬТРЫ
+   ============================================ */
+.filter-section {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    align-items: flex-end;
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--gold);
+}
+
+.filter-section .form-group {
+    margin-bottom: 0;
+}
+
+.filter-section select {
+    padding: 0.5rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    background: var(--white);
+    min-width: 150px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    color: var(--black);
+    transition: all 0.3s ease;
+}
+
+.filter-section select:focus {
+    border-color: var(--gold);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.15);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ============================================
+   ПАГИНАЦИЯ
+   ============================================ */
+.pagination {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.pagination a {
+    padding: 0.5rem 1rem;
+    background: var(--white);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--dark-green);
+    transition: all 0.3s ease;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+}
+
+.pagination a:hover,
+.pagination a.active {
+    background: var(--gold);
+    color: var(--white);
+}
+
+/* ============================================
+   ALERTS
+   ============================================ */
+.alert {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 16px;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-left: 4px solid var(--dark-green);
+}
+
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-left: 4px solid var(--red);
+}
+
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+    border-left: 4px solid var(--gold);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    background: var(--red);
+    color: var(--white);
+    padding: 2rem 0;
+    margin-top: 2rem;
+    border-top: 4px solid var(--gold);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-section h3 {
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.footer-section p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.85);
+}
+
+.footer-section .social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center;
+}
+
+.footer-section .social-links a {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: none;
+}
+
+.footer-section .social-links img {
+    width: 48px;
+    height: 48px;
+    transition: transform 0.3s ease;
+}
+
+.footer-section .social-links a:hover img {
+    transform: translateY(-5px);
+}
+
+/* ============================================
+   АНИМАЦИИ
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.home-content.animate {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.page-content.animate {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+input:invalid {
+    border-color: var(--red);
+}
+
+input:valid {
+    border-color: var(--dark-green);
+}
+
+/* ============================================
+   МИКРОАНИМАЦИИ
+   ============================================ */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(218, 165, 32, 0.1);
+}
+
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: all 0.5s ease;
+    transform: translate(-50%, -50%);
+}
+
+.btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ============================================
+   ПОДСКАЗКИ ДЛЯ SELECT
+   ============================================ */
+select option {
+    padding: 8px 12px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+}
+
+/* Стили для всплывающей подсказки (title) */
+select option:hover {
+    background: var(--gold);
+    color: var(--white);
+}
+
+/* Кастомная подсказка при наведении (если нужно более красивое оформление) */
+select {
+    cursor: pointer;
+}
+
+/* Для браузеров, поддерживающих кастомные тултипы */
+select option[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Oswald', sans-serif;
+    max-width: 300px;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    border: 2px solid var(--gold);
+}
+
+/* ============================================
+   АДАПТИВ (390x844px)
+   ============================================ */
+@media screen and (max-width: 480px) {
+    .header-content {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .logo {
+        font-size: 1.4rem;
+    }
+    
+    .logo img {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        gap: 0.3rem;
+    }
+    
+    .nav-links a,
+    .nav-links .btn-logout {
+        padding: 0.3rem 0.6rem;
+        font-size: 14px;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 14px;
+    }
+    
+    .home-header h1 {
+        font-size: 28px;
+    }
+    
+    .home-description {
+        font-size: 14px;
+        padding: 0 0.5rem;
+    }
+    
+    .home-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .home-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+        min-width: auto;
+    }
+    
+    .page-header h1 {
+        font-size: 28px;
+    }
+    
+    .page-header h2 {
+        font-size: 20px;
+    }
+    
+    .page-description {
+        font-size: 14px;
+    }
+    
+    .card {
+        padding: 1rem;
+        margin: 1rem 0.5rem;
+    }
+    
+    .card-header h2 {
+        font-size: 20px;
+    }
+    
+    .slider-wrapper {
+        max-width: 100%;
+        padding: 0 0.5rem;
+    }
+    
+    .slider-container {
+        border-radius: 8px 8px 0 0;
+        aspect-ratio: 4 / 3;
+    }
+    
+    .slider-btn {
+        padding: 0.4rem 0.6rem;
+        font-size: 1rem;
+    }
+    
+    .slider-info {
+        padding: 1rem;
+        border-radius: 0 0 8px 8px;
+        min-height: 80px;
+    }
+    
+    .slider-info .room-name {
+        font-size: 20px;
+    }
+    
+    .slider-info .room-description {
+        font-size: 14px;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    table th,
+    table td {
+        padding: 0.3rem 0.4rem;
+        font-size: 12px;
+    }
+    
+    .status-badge {
+        font-size: 10px;
+        padding: 0.1rem 0.4rem;
+    }
+    
+    .btn {
+        padding: 0.4rem 1rem;
+        font-size: 14px;
+    }
+    
+    .btn-sm {
+        padding: 0.2rem 0.5rem;
+        font-size: 10px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 0.5rem 0.75rem;
+        font-size: 14px;
+    }
+    
+    .form-group label {
+        font-size: 14px;
+    }
+    
+    .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+    }
+    
+    .filter-section select {
+        min-width: auto;
+        font-size: 14px;
+    }
+    
+    .filter-buttons {
+        flex-direction: column;
+    }
+    
+    .filter-buttons .btn {
+        width: 100%;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    
+    .footer-section {
+        align-items: center;
+    }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    .card {
+        padding: 1.5rem;
+        margin: 1.5rem 1rem;
+    }
+    
+    .slider-wrapper {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+    
+    .slider-container {
+        aspect-ratio: 4 / 3;
+    }
+    
+    .page-header h1 {
+        font-size: 30px;
+    }
+    
+    .home-header h1 {
+        font-size: 30px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (min-width: 769px) {
+    .slider-wrapper {
+        max-width: 600px;
+    }
+}
+
+assets/js/main.js
+// Файл: assets/js/main.js
+
+// ============================================
+// СЛАЙДЕР
+// ============================================
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+
+function initSlider() {
+    if (slides.length === 0) return;
+    
+    const dotsContainer = document.getElementById('sliderDots');
+    if (dotsContainer) {
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', function() {
+                goToSlide(i);
+            });
+            dotsContainer.appendChild(dot);
+        }
+    }
+    
+    setInterval(function() {
+        changeSlide(1);
+    }, 3000);
+}
+
+function changeSlide(direction) {
+    if (slides.length === 0) return;
+    currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+    updateSlider();
+}
+
+function goToSlide(index) {
+    if (slides.length === 0) return;
+    currentSlide = index;
+    updateSlider();
+}
+
+function updateSlider() {
+    if (slides.length === 0) return;
+    
+    const slider = document.querySelector('.slider');
+    if (slider) {
+        slider.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+    }
+    
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach(function(dot, index) {
+        if (index === currentSlide) {
+            dot.classList.add('active');
+        } else {
+            dot.classList.remove('active');
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initSlider);
+
+// ============================================
+// ВАЛИДАЦИЯ ФОРМЫ РЕГИСТРАЦИИ
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        registerForm.addEventListener('submit', function(e) {
+            const password = document.getElementById('password');
+            const passwordConfirm = document.getElementById('password_confirm');
+            
+            if (password.value !== passwordConfirm.value) {
+                e.preventDefault();
+                alert('Пароли не совпадают');
+                passwordConfirm.focus();
+                return false;
+            }
+        });
+    }
+});
+
+// ============================================
+// АНИМАЦИЯ КАРТОЧЕК ПРИ СКРОЛЛЕ
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.card');
+    
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        cards.forEach(function(card) {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    } else {
+        cards.forEach(function(card) {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        });
+    }
+});
+
+// ============================================
+// ВАЛИДАЦИЯ ТЕЛЕФОНА
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            
+            if (value.length > 11) {
+                value = value.substring(0, 11);
+            }
+            
+            let formatted = '';
+            if (value.length > 0) {
+                formatted = '8';
+                if (value.length > 1) {
+                    formatted += '(' + value.substring(1, 4);
+                }
+                if (value.length > 4) {
+                    formatted += ')' + value.substring(4, 7);
+                }
+                if (value.length > 7) {
+                    formatted += '-' + value.substring(7, 9);
+                }
+                if (value.length > 9) {
+                    formatted += '-' + value.substring(9, 11);
+                }
+            }
+            
+            this.value = formatted;
+        });
+        
+        phoneInput.addEventListener('blur', function() {
+            if (this.value.length > 0 && this.value.length < 16) {
+                this.style.borderColor = '#DC143C';
+            } else if (this.value.length === 16) {
+                this.style.borderColor = '#006400';
+            }
+        });
+        
+        phoneInput.addEventListener('focus', function() {
+            this.style.borderColor = '#DAA520';
+        });
+    }
+});
+
+// ============================================
+// ВАЛИДАЦИЯ ДАТЫ
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.getElementById('start_date');
+    if (dateInput) {
+        dateInput.addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            
+            if (value.length > 8) {
+                value = value.substring(0, 8);
+            }
+            
+            let formatted = '';
+            if (value.length > 0) {
+                formatted = value.substring(0, 2);
+                if (value.length > 2) {
+                    formatted += '.' + value.substring(2, 4);
+                }
+                if (value.length > 4) {
+                    formatted += '.' + value.substring(4, 8);
+                }
+            }
+            
+            this.value = formatted;
+        });
+        
+        dateInput.addEventListener('blur', function() {
+            if (this.value.length > 0 && this.value.length < 10) {
+                this.style.borderColor = '#DC143C';
+            } else if (this.value.length === 10) {
+                const parts = this.value.split('.');
+                if (parts.length === 3) {
+                    const day = parseInt(parts[0]);
+                    const month = parseInt(parts[1]);
+                    const year = parseInt(parts[2]);
+                    const date = new Date(year, month - 1, day);
+                    if (date.getDate() === day && date.getMonth() === month - 1 && date.getFullYear() === year) {
+                        this.style.borderColor = '#006400';
+                    } else {
+                        this.style.borderColor = '#DC143C';
+                    }
+                }
+            }
+        });
+        
+        dateInput.addEventListener('focus', function() {
+            this.style.borderColor = '#DAA520';
+        });
+    }
+});
+
+// ============================================
+// УПРАВЛЕНИЕ ФОРМОЙ ОТЗЫВА
+// ============================================
+function showReviewForm(id) {
+    var form = document.getElementById('reviewForm_' + id);
+    var btn = document.getElementById('reviewBtn_' + id);
+    
+    if (form) {
+        form.style.display = 'block';
+        if (btn) {
+            btn.style.display = 'none';
+        }
+        var textarea = form.querySelector('textarea');
+        if (textarea) {
+            setTimeout(function() {
+                textarea.focus();
+                textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+            }, 100);
+        }
+    }
+}
+
+function hideReviewForm(id) {
+    var form = document.getElementById('reviewForm_' + id);
+    var btn = document.getElementById('reviewBtn_' + id);
+    
+    if (form) {
+        form.style.display = 'none';
+        if (btn) {
+            btn.style.display = 'inline-block';
+        }
+        var textarea = form.querySelector('textarea');
+        if (textarea) {
+            textarea.value = '';
+        }
+    }
+}
+
+// ============================================
+// ПЕРЕХВАТ ОТПРАВКИ ФОРМЫ ДЛЯ ОТЗЫВОВ
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    var reviewForms = document.querySelectorAll('form[action=""]');
+    reviewForms.forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            if (this.querySelector('input[name="save_review"]')) {
+                var textarea = this.querySelector('textarea[name="review"]');
+                if (textarea && textarea.value.trim() === '') {
+                    e.preventDefault();
+                    alert('Введите текст отзыва');
+                    textarea.focus();
+                    return false;
+                }
+                var submitBtn = this.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.textContent = 'Сохранение...';
+                    submitBtn.disabled = true;
+                }
+            }
+        });
+    });
+});
+
+// ============================================
+// ПОДТВЕРЖДЕНИЕ ДЕЙСТВИЙ (для админки)
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const statusSelects = document.querySelectorAll('select[name="status"]');
+    statusSelects.forEach(function(select) {
+        select.addEventListener('change', function(e) {
+            if (!confirm('Вы уверены, что хотите изменить статус заявки?')) {
+                e.preventDefault();
+                this.value = this.dataset.oldValue || this.value;
+                return false;
+            }
+            this.dataset.oldValue = this.value;
+        });
+    });
+});
+
+// ============================================
+// ПЛАВНАЯ ПРОКРУТКА
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) {
+            setTimeout(function() {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 500);
+        }
+    }
+});
+
+// ============================================
+// ПРЕДОТВРАЩЕНИЕ ДВОЙНОЙ ОТПРАВКИ
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    forms.forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.dataset.originalText = submitBtn.textContent;
+                setTimeout(function() {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = submitBtn.dataset.originalText || submitBtn.textContent;
+                }, 5000);
+            }
+        });
+    });
+});
+
+// ============================================
+// ВАЛИДАЦИЯ EMAIL
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const emailInput = document.getElementById('email');
+    if (emailInput) {
+        emailInput.addEventListener('blur', function() {
+            const email = this.value.trim();
+            if (email.length > 0) {
+                const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+                if (!emailRegex.test(email)) {
+                    this.style.borderColor = '#DC143C';
+                } else {
+                    this.style.borderColor = '#006400';
+                }
+            }
+        });
+        
+        emailInput.addEventListener('focus', function() {
+            this.style.borderColor = '#DAA520';
+        });
+    }
+});
+
+// ============================================
+// ВАЛИДАЦИЯ ЛОГИНА
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    const loginInput = document.getElementById('login');
+    if (loginInput) {
+        loginInput.addEventListener('blur', function() {
+            const login = this.value.trim();
+            if (login.length > 0) {
+                const loginRegex = /^[a-zA-Z0-9]{6,}$/;
+                if (!loginRegex.test(login)) {
+                    this.style.borderColor = '#DC143C';
+                } else {
+                    this.style.borderColor = '#006400';
+                }
+            }
+        });
+        
+        loginInput.addEventListener('focus', function() {
+            this.style.borderColor = '#DAA520';
+        });
+    }
+});
+
+console.log('Банкетам.Нет - приложение загружено успешно!');
+
+assets/images
+icon2.svg
+slide1.jpeg
+slide2.jpeg
+slide3.jpeg
+slide4.jpeg
+soc1.png
+soc2.png
+
+INCLUDES
+includes/auth.php
+<?php
+// Файл: includes/auth.php
+require_once 'db.php';
+
+class Auth {
+    private $db;
+    
+    public function __construct() {
+        $this->db = Database::getInstance();
+    }
+    
+    public function register($login, $password, $fio, $phone, $email) {
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM `Пользователи` WHERE `Логин` = ?");
+        $stmt->execute([$login]);
+        if ($stmt->fetchColumn() > 0) {
+            return ['success' => false, 'message' => 'Пользователь с таким логином уже существует'];
+        }
+        
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM `Пользователи` WHERE `Email` = ?");
+        $stmt->execute([$email]);
+        if ($stmt->fetchColumn() > 0) {
+            return ['success' => false, 'message' => 'Пользователь с таким email уже существует'];
+        }
+        
+        $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+        
+        $stmt = $this->db->prepare(
+            "INSERT INTO `Пользователи` (`Логин`, `Пароль`, `ФИО`, `Телефон`, `Email`, `Роль`) 
+             VALUES (?, ?, ?, ?, ?, 'пользователь')"
+        );
+        
+        if ($stmt->execute([$login, $hashedPassword, $fio, $phone, $email])) {
+            return ['success' => true, 'message' => 'Регистрация успешно завершена'];
+        }
+        
+        return ['success' => false, 'message' => 'Ошибка при регистрации'];
+    }
+    
+    public function login($login, $password) {
+        // Администратор: Admin26 / Demo20
+        if ($login === 'Admin26' && $password === 'Demo20') {
+            $_SESSION['user_id'] = 1;
+            $_SESSION['user_login'] = 'Admin26';
+            $_SESSION['user_name'] = 'Администратор';
+            $_SESSION['user_role'] = 'администратор';
+            return ['success' => true, 'message' => 'Вход выполнен успешно'];
+        }
+        
+        $stmt = $this->db->prepare(
+            "SELECT `ID_пользователя`, `Логин`, `Пароль`, `ФИО`, `Роль` 
+             FROM `Пользователи` WHERE `Логин` = ?"
+        );
+        $stmt->execute([$login]);
+        $user = $stmt->fetch();
+        
+        if ($user && password_verify($password, $user['Пароль'])) {
+            $_SESSION['user_id'] = $user['ID_пользователя'];
+            $_SESSION['user_login'] = $user['Логин'];
+            $_SESSION['user_name'] = $user['ФИО'];
+            $_SESSION['user_role'] = $user['Роль'];
+            return ['success' => true, 'message' => 'Вход выполнен успешно'];
+        }
+        
+        return ['success' => false, 'message' => 'Неверный логин или пароль'];
+    }
+    
+    public function logout() {
+        session_destroy();
+        return ['success' => true];
+    }
+    
+    public function isLoggedIn() {
+        return isset($_SESSION['user_id']);
+    }
+    
+    public function isAdmin() {
+        return isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'администратор';
+    }
+    
+    public function getCurrentUser() {
+        if (!$this->isLoggedIn()) {
+            return null;
+        }
+        
+        $stmt = $this->db->prepare(
+            "SELECT `ID_пользователя`, `Логин`, `ФИО`, `Телефон`, `Email`, `Роль` 
+             FROM `Пользователи` WHERE `ID_пользователя` = ?"
+        );
+        $stmt->execute([$_SESSION['user_id']]);
+        return $stmt->fetch();
+    }
+}
+?>
+
+includes/config.php
+<?php
+// Файл: includes/config.php
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'banquetam_net');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('SITE_URL', 'http://localhost/banquetam-net/');
+define('SITE_NAME', 'Портал «Банкетам.Нет»');
+
+// Настройки сессии
+ini_set('session.cookie_httponly', 1);
+ini_set('session.use_only_cookies', 1);
+session_start();
+?>
+
+includes/db.php
+<?php
+// Файл: includes/db.php
+require_once 'config.php';
+
+class Database {
+    private static $instance = null;
+    private $connection;
+    
+    private function __construct() {
+        try {
+            $this->connection = new PDO(
+                "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4",
+                DB_USER,
+                DB_PASS,
+                [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES => false
+                ]
+            );
+        } catch (PDOException $e) {
+            die("Ошибка подключения к базе данных: " . $e->getMessage());
+        }
+    }
+    
+    public static function getInstance() {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+    
+    public function getConnection() {
+        return $this->connection;
+    }
+    
+    public function prepare($sql) {
+        return $this->connection->prepare($sql);
+    }
+    
+    public function query($sql) {
+        return $this->connection->query($sql);
+    }
+    
+    public function lastInsertId() {
+        return $this->connection->lastInsertId();
+    }
+}
+?>
+
+includes/functions.php
+<?php
+// Файл: includes/functions.php
+require_once 'db.php';
+
+class RequestManager {
+    private $db;
+    
+    public function __construct() {
+        $this->db = Database::getInstance();
+    }
+    
+    public function createRequest($userId, $roomId, $startDate, $startTime, $paymentMethod) {
+        $stmt = $this->db->prepare(
+            "INSERT INTO `Заявки` (`ID_пользователя`, `ID_помещения`, `Дата_начала`, `Время_начала`, `Способ_оплаты`, `Статус`) 
+             VALUES (?, ?, ?, ?, ?, 'Новая')"
+        );
+        
+        if ($stmt->execute([$userId, $roomId, $startDate, $startTime, $paymentMethod])) {
+            return ['success' => true, 'message' => 'Заявка успешно создана'];
+        }
+        return ['success' => false, 'message' => 'Ошибка при создании заявки'];
+    }
+    
+    public function getUserRequests($userId) {
+        $stmt = $this->db->prepare(
+            "SELECT з.*, п.`Тип`
+             FROM `Заявки` з 
+             JOIN `Помещения` п ON з.`ID_помещения` = п.`ID_помещения` 
+             WHERE з.`ID_пользователя` = ? 
+             ORDER BY з.`Дата_создания` DESC"
+        );
+        $stmt->execute([$userId]);
+        return $stmt->fetchAll();
+    }
+    
+    public function getAllRequests() {
+        $stmt = $this->db->prepare(
+            "SELECT з.*, п.`ФИО` as `ФИО_пользователя`, п.`Email`, 
+                    помещ.`Тип`
+             FROM `Заявки` з 
+             JOIN `Пользователи` п ON з.`ID_пользователя` = п.`ID_пользователя` 
+             JOIN `Помещения` помещ ON з.`ID_помещения` = помещ.`ID_помещения` 
+             ORDER BY з.`Дата_создания` DESC"
+        );
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+    
+    public function updateRequestStatus($requestId, $status) {
+        $stmt = $this->db->prepare(
+            "UPDATE `Заявки` SET `Статус` = ? WHERE `ID_заявки` = ?"
+        );
+        return $stmt->execute([$status, $requestId]);
+    }
+    
+    public function addReview($requestId, $userId, $review) {
+        $stmt = $this->db->prepare(
+            "SELECT `Статус` FROM `Заявки` WHERE `ID_заявки` = ? AND `ID_пользователя` = ?"
+        );
+        $stmt->execute([$requestId, $userId]);
+        $request = $stmt->fetch();
+        
+        if (!$request) {
+            return ['success' => false, 'message' => 'Заявка не найдена'];
+        }
+        
+        if ($request['Статус'] !== 'Банкет завершен') {
+            return ['success' => false, 'message' => 'Отзыв можно оставить только после завершения банкета'];
+        }
+        
+        $stmt = $this->db->prepare(
+            "UPDATE `Заявки` SET `Отзыв` = ?, `Дата_отзыва` = NOW() WHERE `ID_заявки` = ?"
+        );
+        
+        if ($stmt->execute([$review, $requestId])) {
+            return ['success' => true, 'message' => 'Отзыв успешно сохранен'];
+        }
+        
+        return ['success' => false, 'message' => 'Ошибка при сохранении отзыва'];
+    }
+    
+    public function getRooms() {
+        $stmt = $this->db->prepare("SELECT * FROM `Помещения` ORDER BY `Тип`");
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+    
+    public function getPaymentMethods() {
+        return [
+            'предоплата_QR' => 'Предоплата по QR-коду',
+            'карта_МИР' => 'Оплата картой МИР',
+            'постоплата_офис' => 'Постоплата в офисе организации'
+        ];
+    }
+}
+
+function validateLogin($login) {
+    return preg_match('/^[a-zA-Z0-9]{6,}$/', $login);
+}
+
+function validatePassword($password) {
+    return strlen($password) >= 8;
+}
+
+function validateFIO($fio) {
+    return preg_match('/^[А-Яа-яЁё\s]+$/u', $fio) && strlen(trim($fio)) > 0;
+}
+
+function validatePhone($phone) {
+    return preg_match('/^8\(\d{3}\)\d{3}-\d{2}-\d{2}$/', $phone);
+}
+
+function validateEmail($email) {
+    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+}
+
+function validateDate($date) {
+    $d = DateTime::createFromFormat('d.m.Y', $date);
+    return $d && $d->format('d.m.Y') === $date;
+}
+?>
+
+PAGES
+pages/admin.php
+<?php
+// Файл: pages/admin.php
+require_once '../includes/config.php';
+require_once '../includes/db.php';
+require_once '../includes/auth.php';
+require_once '../includes/functions.php';
+
+$auth = new Auth();
+
+if (!$auth->isLoggedIn() || !$auth->isAdmin()) {
+    header('Location: login.php');
+    exit;
+}
+
+$requestManager = new RequestManager();
+$requests = $requestManager->getAllRequests();
+
+$message = '';
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
+    $requestId = (int)$_POST['request_id'];
+    $status = $_POST['status'];
+    
+    if (in_array($status, ['Новая', 'Банкет назначен', 'Банкет завершен'])) {
+        if ($requestManager->updateRequestStatus($requestId, $status)) {
+            $message = 'Статус заявки успешно обновлен';
+            $requests = $requestManager->getAllRequests();
+        } else {
+            $error = 'Ошибка при обновлении статуса';
+        }
+    }
+}
+
+$filterStatus = isset($_GET['status']) ? $_GET['status'] : '';
+$filterRoom = isset($_GET['room']) ? (int)$_GET['room'] : 0;
+
+$filteredRequests = $requests;
+if ($filterStatus) {
+    $filteredRequests = array_filter($filteredRequests, function($req) use ($filterStatus) {
+        return $req['Статус'] === $filterStatus;
+    });
+}
+if ($filterRoom > 0) {
+    $filteredRequests = array_filter($filteredRequests, function($req) use ($filterRoom) {
+        return $req['ID_помещения'] === $filterRoom;
+    });
+}
+
+$rooms = $requestManager->getRooms();
+
+$perPage = 10;
+$totalRequests = count($filteredRequests);
+$totalPages = ceil($totalRequests / $perPage);
+$currentPage = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$currentPage = max(1, min($currentPage, $totalPages));
+$offset = ($currentPage - 1) * $perPage;
+$paginatedRequests = array_slice($filteredRequests, $offset, $perPage);
+
+$payments = [
+    'предоплата_QR' => 'Предоплата QR',
+    'карта_МИР' => 'Карта МИР',
+    'постоплата_офис' => 'Постоплата'
+];
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель - <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../pages/index.php" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="admin.php" class="active">Админ панель</a>
+                <div class="user-info">
+                    <span>Администратор</span>
+                    <a href="login.php?logout=1" class="btn-logout">Выйти</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content animate">
+            <div class="card animate" style="margin-top: 0;">
+                <div class="card-header">
+                    <h2>Администратор</h2>
+                    <p style="color: var(--dark-green); font-size: 12px;">Управление заявками на бронирование банкетных залов</p>
+                </div>
+                
+                <?php if ($message): ?>
+                    <div class="alert alert-success"><?= $message ?></div>
+                <?php endif; ?>
+                
+                <?php if ($error): ?>
+                    <div class="alert alert-danger"><?= $error ?></div>
+                <?php endif; ?>
+                
+                <div class="filter-section">
+                    <form method="GET" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; width: 100%;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="filter_status">Статус</label>
+                            <select id="filter_status" name="status">
+                                <option value="">Все</option>
+                                <option value="Новая" <?= $filterStatus === 'Новая' ? 'selected' : '' ?>>Новая</option>
+                                <option value="Банкет назначен" <?= $filterStatus === 'Банкет назначен' ? 'selected' : '' ?>>Банкет назначен</option>
+                                <option value="Банкет завершен" <?= $filterStatus === 'Банкет завершен' ? 'selected' : '' ?>>Банкет завершен</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="filter_room">Помещение</label>
+                            <select id="filter_room" name="room">
+                                <option value="">Все</option>
+                                <?php foreach ($rooms as $room): ?>
+                                    <option value="<?= $room['ID_помещения'] ?>" <?= $filterRoom == $room['ID_помещения'] ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($room['Тип']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="filter-buttons">
+                            <button type="submit" class="btn btn-sm btn-success">Применить</button>
+                            <a href="admin.php" class="btn btn-sm btn-danger">Сбросить</a>
+                        </div>
+                    </form>
+                </div>
+                
+                <?php if (empty($paginatedRequests)): ?>
+                    <div style="text-align: center; padding: 2rem 0;">
+                        <p style="font-size: 16px;">Заявок не найдено</p>
+                    </div>
+                <?php else: ?>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Пользователь</th>
+                                    <th>Email</th>
+                                    <th>Помещение</th>
+                                    <th>Дата</th>
+                                    <th>Время</th>
+                                    <th>Способ оплаты</th>
+                                    <th>Статус</th>
+                                    <th>Отзыв</th>
+                                    <th>Действие</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($paginatedRequests as $req): ?>
+                                    <tr>
+                                        <td>#<?= $req['ID_заявки'] ?></td>
+                                        <td><?= htmlspecialchars($req['ФИО_пользователя']) ?></td>
+                                        <td><?= htmlspecialchars($req['Email']) ?></td>
+                                        <td><?= htmlspecialchars($req['Тип']) ?></td>
+                                        <td><?= date('d.m.Y', strtotime($req['Дата_начала'])) ?></td>
+                                        <td><?= date('H:i', strtotime($req['Время_начала'] ?? '18:00')) ?></td>
+                                        <td><?= $payments[$req['Способ_оплаты']] ?? $req['Способ_оплаты'] ?></td>
+                                        <td>
+                                            <span class="status-badge status-completed">
+                                                <?= $req['Статус'] ?>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <?php if ($req['Отзыв']): ?>
+                                                <div style="max-width: 150px; word-wrap: break-word;">
+                                                    <span style="color: var(--dark-green);">Оставлен</span>
+                                                    <br><small style="color: #666; font-size: 12px;"><?= htmlspecialchars($req['Отзыв']) ?></small>
+                                                    <br><small style="color: #999; font-size: 10px;"><?= date('d.m.Y H:i', strtotime($req['Дата_отзыва'])) ?></small>
+                                                </div>
+                                            <?php else: ?>
+                                                <span style="color: #999;">Не оставлен</span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td>
+                                            <form method="POST" style="display: inline;">
+                                                <input type="hidden" name="request_id" value="<?= $req['ID_заявки'] ?>">
+                                                <select name="status" onchange="this.form.submit()" style="padding: 0.3rem; border-radius: 4px; font-family:'Oswald',sans-serif; font-size:14px; border:2px solid #e0e0e0;">
+                                                    <option value="Новая" <?= $req['Статус'] === 'Новая' ? 'selected' : '' ?>>Новая</option>
+                                                    <option value="Банкет назначен" <?= $req['Статус'] === 'Банкет назначен' ? 'selected' : '' ?>>Банкет назначен</option>
+                                                    <option value="Банкет завершен" <?= $req['Статус'] === 'Банкет завершен' ? 'selected' : '' ?>>Банкет завершен</option>
+                                                </select>
+                                                <input type="hidden" name="update_status" value="1">
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <?php if ($totalPages > 1): ?>
+                        <div class="pagination">
+                            <?php if ($currentPage > 1): ?>
+                                <a href="?page=<?= $currentPage - 1 ?>&status=<?= urlencode($filterStatus) ?>&room=<?= $filterRoom ?>">Назад</a>
+                            <?php endif; ?>
+                            
+                            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                                <a href="?page=<?= $i ?>&status=<?= urlencode($filterStatus) ?>&room=<?= $filterRoom ?>" 
+                                   class="<?= $i === $currentPage ? 'active' : '' ?>">
+                                    <?= $i ?>
+                                </a>
+                            <?php endfor; ?>
+                            
+                            <?php if ($currentPage < $totalPages): ?>
+                                <a href="?page=<?= $currentPage + 1 ?>&status=<?= urlencode($filterStatus) ?>&room=<?= $filterRoom ?>">Вперед</a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                    
+                    <div style="margin-top: 1rem; text-align: center; color: #666; font-size: 16px;">
+                        Всего заявок: <?= $totalRequests ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
+
+pages/create_request.php
+<?php
+// Файл: pages/create_request.php
+require_once '../includes/config.php';
+require_once '../includes/db.php';
+require_once '../includes/auth.php';
+require_once '../includes/functions.php';
+
+$auth = new Auth();
+
+// Только обычные пользователи могут видеть эту страницу
+if (!$auth->isLoggedIn() || $auth->isAdmin()) {
+    header('Location: login.php');
+    exit;
+}
+
+$requestManager = new RequestManager();
+$rooms = $requestManager->getRooms();
+$paymentMethods = $requestManager->getPaymentMethods();
+
+$message = '';
+$error = '';
+$formData = ['room_id' => '', 'start_date' => '', 'start_time' => '', 'payment_method' => ''];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $roomId = (int)$_POST['room_id'];
+    $startDate = trim($_POST['start_date']);
+    $startTime = trim($_POST['start_time']);
+    $paymentMethod = $_POST['payment_method'];
+    
+    $formData = ['room_id' => $roomId, 'start_date' => $startDate, 'start_time' => $startTime, 'payment_method' => $paymentMethod];
+    
+    if ($roomId <= 0) {
+        $error = 'Выберите помещение';
+    } elseif (!validateDate($startDate)) {
+        $error = 'Введите дату в формате ДД.ММ.ГГГГ';
+    } elseif (empty($startTime)) {
+        $error = 'Выберите время начала банкета';
+    } elseif (!array_key_exists($paymentMethod, $paymentMethods)) {
+        $error = 'Выберите способ оплаты';
+    } else {
+        $dateObj = DateTime::createFromFormat('d.m.Y', $startDate);
+        $dbDate = $dateObj->format('Y-m-d');
+        
+        $result = $requestManager->createRequest($_SESSION['user_id'], $roomId, $dbDate, $startTime, $paymentMethod);
+        if ($result['success']) {
+            $message = $result['message'];
+            $formData = ['room_id' => '', 'start_date' => '', 'start_time' => '', 'payment_method' => ''];
+        } else {
+            $error = $result['message'];
+        }
+    }
+}
+
+$currentPage = 'create_request';
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая заявка - <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../pages/index.php" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="dashboard.php">Мои заявки</a>
+                <a href="create_request.php" class="active">Новая заявка</a>
+                <div class="user-info">
+                    <span><?= htmlspecialchars($_SESSION['user_name']) ?></span>
+                    <a href="login.php?logout=1" class="btn-logout">Выйти</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content" style="max-width: 600px; margin: 0 auto; padding-top: 2rem;">
+            <div class="card animate" style="margin-top: 0;">
+                <div class="card-header">
+                    <h2>Новая заявка на бронирование</h2>
+                    <p style="color: var(--dark-green); font-size: 12px;">Заполните форму для бронирования банкетного зала</p>
+                </div>
+                
+                <?php if ($message): ?>
+                    <div class="alert alert-success"><?= $message ?></div>
+                <?php endif; ?>
+                
+                <?php if ($error): ?>
+                    <div class="alert alert-danger"><?= $error ?></div>
+                <?php endif; ?>
+                
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="room_id">Выберите помещение *</label>
+                        <select id="room_id" name="room_id" required>
+                            <option value="">Выберите помещение</option>
+                            <?php foreach ($rooms as $room): ?>
+                                <option value="<?= $room['ID_помещения'] ?>" 
+                                        title="<?= htmlspecialchars($room['Описание']) ?>"
+                                        <?= $formData['room_id'] == $room['ID_помещения'] ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($room['Тип']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <small>Наведите курсор на вариант, чтобы увидеть описание помещения</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="start_date">Желаемая дата начала *</label>
+                        <input type="text" id="start_date" name="start_date" 
+                               value="<?= htmlspecialchars($formData['start_date']) ?>" 
+                               placeholder="ДД.ММ.ГГГГ" required
+                               pattern="\d{2}\.\d{2}\.\d{4}">
+                        <small>Формат: ДД.ММ.ГГГГ</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="start_time">Желаемое время начала *</label>
+                        <input type="time" id="start_time" name="start_time" 
+                               value="<?= htmlspecialchars($formData['start_time']) ?>" required>
+                        <small>Выберите удобное время начала банкета</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment_method">Способ оплаты *</label>
+                        <select id="payment_method" name="payment_method" required>
+                            <option value="">Выберите способ оплаты</option>
+                            <?php foreach ($paymentMethods as $key => $value): ?>
+                                <option value="<?= $key ?>" <?= $formData['payment_method'] === $key ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($value) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
+
+pages/dashboard.php
+<?php
+// Файл: pages/dashboard.php
+require_once '../includes/config.php';
+require_once '../includes/db.php';
+require_once '../includes/auth.php';
+require_once '../includes/functions.php';
+
+$auth = new Auth();
+
+// Только обычные пользователи могут видеть эту страницу
+if (!$auth->isLoggedIn() || $auth->isAdmin()) {
+    header('Location: login.php');
+    exit;
+}
+
+$requestManager = new RequestManager();
+$user = $auth->getCurrentUser();
+$requests = $requestManager->getUserRequests($_SESSION['user_id']);
+
+$message = '';
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_review'])) {
+    $requestId = (int)$_POST['request_id'];
+    $review = trim($_POST['review']);
+    
+    if (empty($review)) {
+        $error = 'Введите текст отзыва';
+    } else {
+        $result = $requestManager->addReview($requestId, $_SESSION['user_id'], $review);
+        if ($result['success']) {
+            $message = $result['message'];
+            $requests = $requestManager->getUserRequests($_SESSION['user_id']);
+        } else {
+            $error = $result['message'];
+        }
+    }
+}
+
+$currentPage = 'dashboard';
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заявки - <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../pages/index.php" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="dashboard.php" class="active">Мои заявки</a>
+                <a href="create_request.php">Новая заявка</a>
+                <div class="user-info">
+                    <span><?= htmlspecialchars($_SESSION['user_name']) ?></span>
+                    <a href="login.php?logout=1" class="btn-logout">Выйти</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content animate">
+            <div class="card animate" style="margin-top: 0;">
+                <div class="card-header">
+                    <h2>Мои заявки</h2>
+                    <p style="color: var(--dark-green); font-size: 12px;">Здесь вы можете просмотреть все свои заявки на бронирование банкетных залов</p>
+                </div>
+                
+                <?php if ($message): ?>
+                    <div class="alert alert-success"><?= $message ?></div>
+                <?php endif; ?>
+                
+                <?php if ($error): ?>
+                    <div class="alert alert-danger"><?= $error ?></div>
+                <?php endif; ?>
+                
+                <?php if (empty($requests)): ?>
+                    <div style="text-align: center; padding: 2rem 0;">
+                        <p style="font-size: 16px; color: #555;">У вас пока нет заявок</p>
+                        <a href="create_request.php" class="btn" style="margin-top: 1.5rem;">Создать заявку</a>
+                    </div>
+                <?php else: ?>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Помещение</th>
+                                    <th>Дата</th>
+                                    <th>Время</th>
+                                    <th>Способ оплаты</th>
+                                    <th>Статус</th>
+                                    <th>Отзыв</th>
+                                    <th>Действие</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($requests as $req): ?>
+                                    <tr>
+                                        <td><strong><?= htmlspecialchars($req['Тип']) ?></strong></td>
+                                        <td><?= date('d.m.Y', strtotime($req['Дата_начала'])) ?></td>
+                                        <td><?= date('H:i', strtotime($req['Время_начала'] ?? '18:00')) ?></td>
+                                        <td>
+                                            <?php
+                                            $payments = [
+                                                'предоплата_QR' => 'Предоплата QR',
+                                                'карта_МИР' => 'Карта МИР',
+                                                'постоплата_офис' => 'Постоплата'
+                                            ];
+                                            echo $payments[$req['Способ_оплаты']] ?? $req['Способ_оплаты'];
+                                            ?>
+                                        </td>
+                                        <td>
+                                            <span class="status-badge status-completed">
+                                                <?= $req['Статус'] ?>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <?php if ($req['Отзыв']): ?>
+                                                <div style="max-width: 150px; word-wrap: break-word;">
+                                                    <span style="color: var(--dark-green);">Оставлен</span>
+                                                    <br><small style="color: #666; font-size: 12px;"><?= htmlspecialchars($req['Отзыв']) ?></small>
+                                                    <br><small style="color: #999; font-size: 10px;"><?= date('d.m.Y H:i', strtotime($req['Дата_отзыва'])) ?></small>
+                                                </div>
+                                            <?php else: ?>
+                                                <span style="color: #999;">Не оставлен</span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td>
+                                            <?php if ($req['Статус'] === 'Банкет завершен'): ?>
+                                                <?php if ($req['Отзыв']): ?>
+                                                    <button id="reviewBtn_<?= $req['ID_заявки'] ?>" class="btn btn-sm btn-success" onclick="showReviewForm(<?= $req['ID_заявки'] ?>)">
+                                                        Редактировать отзыв
+                                                    </button>
+                                                <?php else: ?>
+                                                    <button id="reviewBtn_<?= $req['ID_заявки'] ?>" class="btn btn-sm btn-success" onclick="showReviewForm(<?= $req['ID_заявки'] ?>)">
+                                                        Оставить отзыв
+                                                    </button>
+                                                <?php endif; ?>
+                                                
+                                                <div id="reviewForm_<?= $req['ID_заявки'] ?>" style="display: none; margin-top: 0.5rem;">
+                                                    <form method="POST" action="">
+                                                        <input type="hidden" name="request_id" value="<?= $req['ID_заявки'] ?>">
+                                                        <textarea name="review" rows="3" placeholder="Введите ваш отзыв о проведенном банкете..." style="width:100%; padding:0.5rem; border:2px solid #e0e0e0; border-radius:4px; font-family:'Oswald',sans-serif; font-size:16px;"><?= htmlspecialchars($req['Отзыв'] ?? '') ?></textarea>
+                                                        <div style="margin-top: 0.3rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                                            <button type="submit" name="save_review" class="btn btn-sm btn-success">Отправить отзыв</button>
+                                                            <button type="button" class="btn btn-sm btn-danger" onclick="hideReviewForm(<?= $req['ID_заявки'] ?>)">Отмена</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            <?php else: ?>
+                                                <span style="color: #999; font-size: 12px;">Отзыв доступен после завершения банкета</span>
+                                            <?php endif; ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
+
+pages/index.php
+<?php
+// Файл: pages/index.php
+require_once '../includes/config.php';
+require_once '../includes/db.php';
+require_once '../includes/auth.php';
+require_once '../includes/functions.php';
+
+$auth = new Auth();
+$currentPage = 'home';
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../pages/index.php" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <?php if ($auth->isLoggedIn()): ?>
+                    <?php if ($auth->isAdmin()): ?>
+                        <!-- Администратор видит только Админ панель (На сайт скрыт) -->
+                        <a href="admin.php">Админ панель</a>
+                    <?php else: ?>
+                        <!-- Обычный пользователь видит все разделы (На сайт скрыт) -->
+                        <a href="dashboard.php">Мои заявки</a>
+                        <a href="create_request.php">Новая заявка</a>
+                    <?php endif; ?>
+                    <div class="user-info">
+                        <span><?= htmlspecialchars($_SESSION['user_name']) ?></span>
+                        <a href="login.php?logout=1" class="btn-logout">Выйти</a>
+                    </div>
+                <?php else: ?>
+                    <a href="login.php">Вход</a>
+                    <a href="register.php">Регистрация</a>
+                <?php endif; ?>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="home-content animate">
+            <div class="home-header">
+                <h1>Банкетам.Нет</h1>
+                <p class="home-description">
+                    Информационная система для бронирования помещений для проведения банкетов.
+                    Выберите идеальное место для вашего праздника!
+                </p>
+            </div>
+            
+            <div class="slider-container">
+                <div class="slider" id="mainSlider">
+                    <img src="../assets/images/slide1.jpeg" alt="Банкетный зал" class="slide">
+                    <img src="../assets/images/slide2.jpeg" alt="Ресторан" class="slide">
+                    <img src="../assets/images/slide3.jpeg" alt="Летняя веранда" class="slide">
+                    <img src="../assets/images/slide4.jpeg" alt="Закрытая веранда" class="slide">
+                </div>
+                <button class="slider-btn prev" onclick="changeSlide(-1)">‹</button>
+                <button class="slider-btn next" onclick="changeSlide(1)">›</button>
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+            
+            <?php if (!$auth->isLoggedIn()): ?>
+                <div class="home-actions">
+                    <p class="home-actions-text">Для начала работы необходимо авторизоваться</p>
+                    <div class="home-buttons">
+                        <a href="register.php" class="btn">Зарегистрироваться</a>
+                        <a href="login.php" class="btn">Войти</a>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О нас</h3>
+                <p>Портал «Банкетам.Нет» — ваш надежный помощник в организации банкетов и торжеств.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Наше местонахождение</h3>
+                <p>г. Москва, ул. Большая Ордынка, д. 15</p>
+                <p>Телефон: +7 (495) 123-45-67</p>
+                <p style="margin-top:0.5rem; font-size:12px; color: var(--white);">Если возникли вопросы или пожелания, позвоните нам. Ответим оперативно и подробно.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Мы в соцсетях</h3>
+                <div class="social-links">
+                    <a href="#" title="Социальная сеть 1">
+                        <img src="../assets/images/soc1.png" alt="Соцсеть 1">
+                    </a>
+                    <a href="#" title="Социальная сеть 2">
+                        <img src="../assets/images/soc2.png" alt="Соцсеть 2">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
+
+pages/login.php
+<?php
+// Файл: pages/login.php
+require_once '../includes/config.php';
+require_once '../includes/db.php';
+require_once '../includes/auth.php';
+
+$auth = new Auth();
+
+if (isset($_GET['logout'])) {
+    $auth->logout();
+    header('Location: login.php');
+    exit;
+}
+
+if ($auth->isLoggedIn()) {
+    if ($auth->isAdmin()) {
+        header('Location: admin.php');
+    } else {
+        header('Location: dashboard.php');
+    }
+    exit;
+}
+
+$error = '';
+$login = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $login = trim($_POST['login']);
+    $password = $_POST['password'];
+    
+    if (empty($login) || empty($password)) {
+        $error = 'Заполните все поля';
+    } else {
+        $result = $auth->login($login, $password);
+        if ($result['success']) {
+            if ($auth->isAdmin()) {
+                header('Location: admin.php');
+            } else {
+                header('Location: dashboard.php');
+            }
+            exit;
+        } else {
+            $error = $result['message'];
+        }
+    }
+}
+
+$currentPage = 'login';
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../pages/index.php" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../pages/index.php">На сайт</a>
+                <a href="login.php" class="active">Вход</a>
+                <a href="register.php">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content" style="max-width: 400px; margin: 0 auto; padding-top: 2rem;">
+            <div class="card animate" style="margin-top: 0;">
+                <div class="card-header">
+                    <h2>Вход в систему</h2>
+                    <p style="color: var(--dark-green); font-size: 12px;">Введите свои данные для входа</p>
+                </div>
+                
+                <?php if ($error): ?>
+                    <div class="alert alert-danger"><?= $error ?></div>
+                <?php endif; ?>
+                
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="login">Логин</label>
+                        <input type="text" id="login" name="login" value="<?= htmlspecialchars($login) ?>" required placeholder="Введите логин">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password" required placeholder="Введите пароль">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Войти</button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 16px;">
+                    Еще не зарегистрированы? <a href="register.php" class="link-green">Зарегистрироваться</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
+
+pages/register.php
+<?php
+// Файл: pages/register.php
+require_once '../includes/config.php';
+require_once '../includes/db.php';
+require_once '../includes/auth.php';
+require_once '../includes/functions.php';
+
+$auth = new Auth();
+
+if ($auth->isLoggedIn()) {
+    header('Location: dashboard.php');
+    exit;
+}
+
+$error = '';
+$success = '';
+$formData = ['login' => '', 'fio' => '', 'phone' => '', 'email' => ''];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $login = trim($_POST['login']);
+    $password = $_POST['password'];
+    $passwordConfirm = $_POST['password_confirm'];
+    $fio = trim($_POST['fio']);
+    $phone = trim($_POST['phone']);
+    $email = trim($_POST['email']);
+    
+    $formData = ['login' => $login, 'fio' => $fio, 'phone' => $phone, 'email' => $email];
+    
+    $errors = [];
+    
+    if (!validateLogin($login)) {
+        $errors[] = 'Логин должен содержать только латиницу и цифры, не менее 6 символов';
+    }
+    
+    if (!validatePassword($password)) {
+        $errors[] = 'Пароль должен содержать не менее 8 символов';
+    }
+    
+    if ($password !== $passwordConfirm) {
+        $errors[] = 'Пароли не совпадают';
+    }
+    
+    if (!validateFIO($fio)) {
+        $errors[] = 'ФИО должно содержать только кириллицу и пробелы';
+    }
+    
+    if (!validatePhone($phone)) {
+        $errors[] = 'Телефон должен быть в формате 8(XXX)XXX-XX-XX';
+    }
+    
+    if (!validateEmail($email)) {
+        $errors[] = 'Некорректный формат email';
+    }
+    
+    if (empty($errors)) {
+        $result = $auth->register($login, $password, $fio, $phone, $email);
+        if ($result['success']) {
+            $success = $result['message'];
+            $formData = ['login' => '', 'fio' => '', 'phone' => '', 'email' => ''];
+        } else {
+            $error = $result['message'];
+        }
+    } else {
+        $error = implode('<br>', $errors);
+    }
+}
+
+$currentPage = 'register';
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../pages/index.php" class="logo">
+                <img src="../assets/images/icon2.svg" alt="Банкетам.Нет" width="40" height="40">
+                <span>Банкетам.Нет</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../pages/index.php">На сайт</a>
+                <a href="login.php">Вход</a>
+                <a href="register.php" class="active">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content" style="max-width: 500px; margin: 0 auto; padding-top: 2rem;">
+            <div class="card animate" style="margin-top: 0;">
+                <div class="card-header">
+                    <h2>Регистрация</h2>
+                    <p style="color: var(--dark-green); font-size: 12px;">Создайте аккаунт для бронирования банкетных залов</p>
+                </div>
+                
+                <?php if ($error): ?>
+                    <div class="alert alert-danger"><?= $error ?></div>
+                <?php endif; ?>
+                
+                <?php if ($success): ?>
+                    <div class="alert alert-success"><?= $success ?></div>
+                <?php endif; ?>
+                
+                <form method="POST" id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="login">Логин *</label>
+                        <input type="text" id="login" name="login" value="<?= htmlspecialchars($formData['login']) ?>" 
+                               required pattern="[a-zA-Z0-9]{6,}" 
+                               placeholder="Введите логин">
+                        <small>Латиница и цифры, не менее 6 символов</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль *</label>
+                        <input type="password" id="password" name="password" required minlength="8" placeholder="Введите пароль">
+                        <small>Минимум 8 символов</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password_confirm">Подтверждение пароля *</label>
+                        <input type="password" id="password_confirm" name="password_confirm" required placeholder="Подтвердите пароль">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fio">ФИО *</label>
+                        <input type="text" id="fio" name="fio" value="<?= htmlspecialchars($formData['fio']) ?>" 
+                               required pattern="[А-Яа-яЁё\s]+" placeholder="Введите фамилию, имя и отчество">
+                        <small>Только кириллица и пробелы</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" name="phone" value="<?= htmlspecialchars($formData['phone']) ?>" 
+                               required placeholder="Введите номер телефона">
+                        <small>Формат: 8(XXX)XXX-XX-XX</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" value="<?= htmlspecialchars($formData['email']) ?>" 
+                               required placeholder="Введите адрес электронной почты">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Зарегистрироваться</button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 16px;">
+                    Уже зарегистрированы? <a href="login.php" class="link-green">Войти</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
